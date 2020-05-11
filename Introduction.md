@@ -16,6 +16,11 @@ Before deep-diving into the implementation details, let us first understand how 
     * The implementation details of the parent population generation can be provided by implementing the `PopulationProducer` interface. A default implementation of taking the fixed chromosome length (genetic code length) and population size and creating a population using the `GeneticCodeProducer` available is provided in `DefaultPluginProvider#defaultPopulationProducer`.
     * The implementation details of the child population generation can be provided by implementing the `ChildPopulationProducer` interface. A default implementation of taking a parent population, child population size, the available crossover operator and the available mutation operator is provided in `DefaultPluginProvider#defaultChildPopulationProducer`.
 
+7. The objective functions used with this package can be written as required by the user by extending the `AbstractObjectiveFunction` class. Your instance may have as many objective functions as necessary and the algorithm shall scale to it. By default, the `SCH_1` and `SCH_2` are implemented and provided, but you can use any objective function to your liking. The default objectives are provided through the `ObjectiveProvider#provideSCHObjectives` method.
+
+8. Finally, a `FitnessCalculator` may or may not be implemented which computes some fitness of a `Chromosome`. NSGA-II does not have any direct fitness calculation and this is not necessary by default. But this can be used either **(i)** as some extra parameter computation that the user may want to add to the algorithm as required, or **(ii)** as a parameter to objective functions if they require any extra computational parameter.
+
+Refer to the [Documentation](https://github.com/onclave/NSGA-II/wiki/Documentation) for more information or Getting Started section to see the package in action.
 
 
 
