@@ -1,7 +1,5 @@
 ## Welcome to NSGA-II v3 Documentation.
 
-Since NSGA-II is more like a set of protocols to follow as an algorithm rather than a concrete implementation of every aspect, this package has been re-written from scratch keeping complete customizability in mind. Apart from the core concepts of the algorithm, everything is considered to be a plugin external to the algorithm that can be implemented by the user and dynamically plugged into the algorithm during runtime as needed. This opens up the possibility of the package to be used simply as a PoC or be converted into something much more complex according to the users needs.
-
 ### The NSGA2 class
 
 `com.debacharya.nsgaii.NSGA2`
