@@ -20,7 +20,7 @@ Before deep-diving into the implementation details, let us first understand how 
 
 8. Finally, a `FitnessCalculator` may or may not be implemented which computes some fitness of a `Chromosome`. NSGA-II does not have any direct fitness calculation and this is not necessary by default. But this can be used either **(i)** as some extra parameter computation that the user may want to add to the algorithm as required, or **(ii)** as a parameter to objective functions if they require any extra computational parameter.
 
-Refer to the [Documentation](https://github.com/onclave/NSGA-II/wiki/Documentation) for more information or Getting Started section to see the package in action.
+Refer to the [Documentation](https://github.com/onclave/NSGA-II/wiki/Documentation) for more information or [Getting Started](https://github.com/onclave/NSGA-II/wiki/Getting-Started) section to see the package in action.
 
 
 
