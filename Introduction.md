@@ -1,0 +1,16 @@
+Since NSGA-II is more like a set of protocols to follow as an algorithm rather than a concrete implementation of every aspect, this package has been re-written from scratch keeping complete customizability in mind. Apart from the core concepts of the algorithm, everything is considered to be a plugin external to the algorithm that can be implemented by the user and dynamically plugged into the algorithm during runtime as needed. This opens up the possibility of the package to be used simply as a PoC or be converted into something much more complex according to the users needs.
+
+By default, all the customizable aspects of the algorithm is provided with a default implementation. This lets the user to implement only the aspects they would like to change while keeping the others untouched. Visit the [documentation](https://github.com/onclave/NSGA-II/wiki/Documentation) to for more in-depth explanation of each plugin.
+
+Before deep-diving into the implementation details, let us first understand how this package works and how it is structured. An `Allele` is the atomic element for this implementation. A set of alleles of similar type forms a `Chromosome`. In other words, a set of alleles form the `genetic code` of a `Chromosome`. A set of chromosomes in turn, make a `Population`. These are the basics of any Genetic Algorithm and is implemented as the basic data structures of this package.
+
+### Aspects that can be provided as a plugin to the core algorithm
+
+1. Since an `Allele` can be of various types depending on whether the `Chromosome` is **binary encoded** or, say, **permutation encoded**, this aspect of the algorithm can be changed as required within the package. Every allele must extend the `AbstractAllele` class. The implementation details completely depends on the user. By default, a `BooleanAllele` is provided which is used for binary encoding.
+1. The `crossover` operator can be implemented by the user as deemed necessary. The user's implementation must extend the `AbstractCrossover` class. By default, an implementation of **uniform crossover** is provided through the `UniformCrossover` class.
+
+
+
+
+
+
