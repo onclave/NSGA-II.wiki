@@ -7,7 +7,8 @@ Before deep-diving into the implementation details, let us first understand how 
 ### Aspects that can be provided as a plugin to the core algorithm
 
 1. Since an `Allele` can be of various types depending on whether the `Chromosome` is **binary encoded** or, say, **permutation encoded**, this aspect of the algorithm can be changed as required within the package. Every allele must extend the `AbstractAllele` class. The implementation details completely depends on the user. By default, a `BooleanAllele` is provided which is used for binary encoding.
-1. The `crossover` operator can be implemented by the user as deemed necessary. The user's implementation must extend the `AbstractCrossover` class. By default, an implementation of **uniform crossover** is provided through the `UniformCrossover` class.
+2. The `crossover` operator can be implemented by the user as deemed necessary. The user's implementation must extend the `AbstractCrossover` class. By default, an implementation of **uniform crossover** is provided through the `UniformCrossover` class.
+3. While the crossover operator decides how to perform the crossover on two or more chromosomes once chosen, the package provides even further customizability by allowing to change how the chromosomes to be crossed over are chosen in the first place. This can be done by providing a concrete implementation of the `CrossoverParticipantCreator` interface. By default, two chromosomes are selected at random by performing **crowded binary tournament selection** over a population. This default implementation is provided in `CrossoverParticipantCreatorProvider#selectByBinaryTournamentSelection` method.
 
 
 
