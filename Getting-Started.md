@@ -1,1 +1,133 @@
-_demo in progess_
+The most basic way to start using this package as a proof-of-concept is by directly creating an instance of the `NSGA2` class which contains all the default configuration and calling the `run()` method on it.
+
+```java
+NSGA2 nsga2 = new NSGA2();
+nsga2.run()
+```
+
+This instantly runs with all the default configuration, and the `SCH_1` and `SCH_2` objective functions. It generates two graphs, one showing the final pareto front, and the other showing all the generations compiled into one. Since, by default, it generates a lot of output, he output is written to disk with random hash appended to the file name. A successful run means that the algorithm is working correctly.
+
+### Changing the objective functions
+
+To change or provide your objective function, simply override the `AbstractObjectiveFunction` class.
+
+```java
+class MyAwesomeObjective1 extends AbstractObjectiveFunction {
+    @Override
+    public double getValue(Chromosome chromosome) {
+        // implementation
+    }
+}
+```
+
+```java
+class MyAwesomeObjective2 extends AbstractObjectiveFunction {
+    @Override
+    public double getValue(Chromosome chromosome) {
+        // implementation
+    }
+}
+```
+
+finally, create a `Configuration` object and set your list of custom objectives with that configuration instance and pass it to your `NSGA2` instance.
+
+```java
+List<AbstractObjectiveFunction> objectives = new ArrayList<>();
+
+// adding your custom objective
+// you can add as many objectives as you want
+objectives.add(new MyAwesomeObjective1());
+objectives.add(new MyAwesomeObjective2());
+
+// creating your configuration with the new objectives
+Configuration configuration = new Configuration(objectives);
+NSGA2 nsga2 = new NSGA2(configuration);
+
+//run() returns the final child population or the pareto front
+Population paretoFront = nsga2.run();
+```
+
+### Providing your own population size, generation count and chromosome length
+
+While the default values for population size, generation count and chromosome length is 100, 25 and 20 respectively, this can be changed as per requirement.
+
+```java
+int populationSize = 500;
+int generationCount = 50;
+int chromosomeLength = 100;
+
+Configuration configuration = new Configuration(
+    populationSize,
+    generationCount,
+    chromosomeLength
+);
+
+// you may or may not also add your list of objectives.
+configuration.objectives = objectives;
+
+NSGA2 nsga2 = new NSGA2(configuration);
+
+nsga2.run();
+```
+
+### Creating your own crossover operator
+
+To create our own crossover operator, we need to do two things.
+
+First, we need a `CrossoverParticipantCreator`. This is used to select the participants of the crossover. We can use the default one provided by the package, which uses **crowded binary tournament selection** to select the participants for crossover or we can implement our own by implementing the `CrossoverParticipantCreator` interface.
+
+Finally, we need to extend the `AbstractCrossover` class and implement our own crossover operator.
+
+Let us create a custom `CrossoverParticipantCreator` first. Since this interface behaves as a Functional Interface, we can use lambda expression to define this or you may create a concrete implementation of this interface in the traditional way.
+
+```java
+public static CrossoverParticipantCreator insaneParticipantSelector() {
+    return population -> {
+        // implementation
+    }
+}
+```
+
+Once this is done, we can now write our own crossover operator.
+
+```java
+public class MyAwesomeCrossover extends AbstractCrossover {
+
+    public MyAwesomeCrossover(CrossoverParticipantCreator cpc) {
+        super(cpc);
+    }
+
+    @Override
+    public List<Chromosome> perform(Population population) {
+        // implementation
+    }
+}
+```
+
+Now we can use this custom crossover operator in our algorithm by passing it into the configuration object.
+
+```java
+Configuration configuration = new Configuration(
+    new MyAwesomeCrossover()
+);
+
+// you may or may not also add your list of objectives.
+configuration.objectives = objectives;
+
+// maybe we even change the number of generations it shall run
+configuration.setGenerations(100);
+
+NSGA2 nsga2 = new NSGA2(configuration);
+
+nsga2.run();
+```
+
+
+
+
+
+
+
+
+
+
