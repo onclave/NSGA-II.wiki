@@ -122,6 +122,8 @@ NSGA2 nsga2 = new NSGA2(configuration);
 nsga2.run();
 ```
 
+**more demo in progress**
+
 
 
 
