@@ -9,3 +9,5 @@
 `NSGA2` has two constructors:
 
 * `NSGA2()`: creates an instance of `NSGA2` with a default configuration object that provides a default implementation of every plugin needed by the algorithm to run.
+
+**in progress**
