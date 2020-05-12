@@ -107,8 +107,10 @@ public class MyAwesomeCrossover extends AbstractCrossover {
 Now we can use this custom crossover operator in our algorithm by passing it into the configuration object.
 
 ```java
+CrossoverParticipantCreator cpc = insaneParticipantSelector();
+
 Configuration configuration = new Configuration(
-    new MyAwesomeCrossover()
+    new MyAwesomeCrossover(cpc)
 );
 
 // you may or may not also add your list of objectives.
