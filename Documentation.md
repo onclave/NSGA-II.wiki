@@ -1,6 +1,6 @@
-## Welcome to NSGA-II v3 Documentation.
+# Welcome to NSGA-II v3 Documentation.
 
-### The NSGA2 class
+## The NSGA2 class
 
 `com.debacharya.nsgaii.NSGA2`
 
