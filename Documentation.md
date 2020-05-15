@@ -29,6 +29,9 @@ Methods
     * It then runs fast non-dominated sort on the population as defined in `NSGA-II paper [DOI: 10.1109/4235.996017] Section III Part A.`
     * It then assigns crowding distance to each chromosome.
     * Finally, it sorts the chromosomes in the population based on its assigned rank.
+
 * `getChildFromCombinedPopulation`: This method takes a `Population` of size `2N` (_a combination of parent and child, both of size `N`, according to the originally proposed algorithm_) and returns a new `Population` instance of size `N` by selecting the first `N` chromosomes from the combined population, based on their rank. If it has to choose `M` chromosomes of rank `N` such that `M > N`, it then sorts the `M` chromosomes based on their crowding distance.
+
+* `fastNonDominatedSort`: This is an implementation of the fast non-dominated sorting algorithm as defined in the NSGA-II paper [DOI: 10.1109/4235.996017] Section III Part A. It takes as a parameter, the population object that needs to undergo fast non-dominated sorting algorithm.
 
 **in progress**
