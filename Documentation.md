@@ -30,8 +30,14 @@ Methods
     * It then assigns crowding distance to each chromosome.
     * Finally, it sorts the chromosomes in the population based on its assigned rank.
 
-* `getChildFromCombinedPopulation`: This method takes a `Population` of size `2N` (_a combination of parent and child, both of size `N`, according to the originally proposed algorithm_) and returns a new `Population` instance of size `N` by selecting the first `N` chromosomes from the combined population, based on their rank. If it has to choose `M` chromosomes of rank `N` such that `M > N`, it then sorts the `M` chromosomes based on their crowding distance.
+* `getChildFromCombinedPopulation(Population)`: This method takes a `Population` of size `2N` (_a combination of parent and child, both of size `N`, according to the originally proposed algorithm_) and returns a new `Population` instance of size `N` by selecting the first `N` chromosomes from the combined population, based on their rank. If it has to choose `M` chromosomes of rank `N` such that `M > N`, it then sorts the `M` chromosomes based on their crowding distance.
 
-* `fastNonDominatedSort`: This is an implementation of the fast non-dominated sorting algorithm as defined in the NSGA-II paper [DOI: 10.1109/4235.996017] Section III Part A. It takes as a parameter, the population object that needs to undergo fast non-dominated sorting algorithm.
+* `fastNonDominatedSort(Population)`: This is an implementation of the fast non-dominated sorting algorithm as defined in the NSGA-II paper [DOI: 10.1109/4235.996017] Section III Part A. It takes as a parameter, the population object that needs to undergo fast non-dominated sorting algorithm.
+
+* `crowdingDistanceAssignment(Population)`: This is the implementation of the crowding distance assignment algorithm as defined in the NSGA-II paper [DOI: 10.1109/4235.996017] Section III Part B. this ensures diversity preservation. It returns the the population whose crowding distances are tor be calculated.
+
+* `dominates(Chromosome, Chromosome)`: This method checks whether one chromosome dominates the other chromosome or not. While the actual domination logic has been described in the `isDominant(Chromosome, Chromosome)` method, the `dominates(Chromosome, Chromosome) method returns one among the three values based on whether chromosome1 is dominant over chromosome2, or is inferior to chromosome2 or whether both of them are non-dominating, by returning `com.debacharya.nsgaii.NSGA2.DOMINANT`, `com.debacharya.nsgaii.NSGA2.INFERIOR` or `com.debacharya.nsgaii.NSGA2.NON_DOMINATED` respectively.
+
+* `idDominant(Chromosome, Chromosome)`: This method checks whether chromosome1 dominates chromosome2. Requires that none of the values of the objective function values of chromosome1 is smaller than the values of the objective function values of chromosome2 and at least one of the values of the objective function of chromosome1 is greater than the corresponding value of the objective function of chromosome2. Returns boolean logic whether chromosome1 dominates chromosome2.
 
 **in progress**
