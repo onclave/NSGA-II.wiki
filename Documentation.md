@@ -2,9 +2,9 @@
 
 ## The NSGA2 class
 
-`com.debacharya.nsgaii.NSGA2`
+[`com.debacharya.nsgaii.NSGA2`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/NSGA2.java)
 
-> An instance of this class is used to run the NSGA-II algorithm. This class defines the core algorithm of NSGA-II. Calling the `run()` method on an instance of `NSGA2` gets the algorithm running. It requires an instance of `Configuration` class to run, which describes all the configuration required for that run. The `Configuration` class is described later in the documentation.
+> An instance of this class is used to run the NSGA-II algorithm. This class defines the core algorithm of NSGA-II. Calling the `run()` method on an instance of `NSGA2` gets the algorithm running. It requires an instance of [`Configuration`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/Configuration.java) class to run, which describes all the configuration required for that run. The [`Configuration`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/Configuration.java) class is described later in the documentation.
 
 Constructors
 ---
@@ -42,6 +42,8 @@ Methods
 
 ## The Configuration class
 
-`com.debacharya.nsgaii.Configuration`
+[`com.debacharya.nsgaii.Configuration`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/Configuration.java)
+
+> The Configuration class is used to setup the runtime settings of the NSGA-II algorithm. Since a lot of the configuration within the algorithm can be changed, this class manages them all. An instance of this class is needed to be setup before creating an instance of [`NSGA2`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/NSGA2.java) class or running the algorithm.
 
 **in progress**
