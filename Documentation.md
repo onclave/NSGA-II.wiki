@@ -44,6 +44,6 @@ Methods
 
 [`com.debacharya.nsgaii.Configuration`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/Configuration.java)
 
-> The Configuration class is used to setup the runtime settings of the NSGA-II algorithm. Since a lot of the configuration within the algorithm can be changed, this class manages them all. An instance of this class is needed to be setup before creating an instance of [`NSGA2`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/NSGA2.java) class or running the algorithm.
+> The Configuration class is used to setup the runtime settings of the NSGA-II algorithm. Since a lot of the settings within the algorithm can be changed, this class manages them all. An instance of this class is needed to be setup before creating an instance of [`NSGA2`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/NSGA2.java) class or running the algorithm. Changing settings of an instance of a Configuration class between runs will also reflect immediately on the result. This means that, if required (but almost rarely), the configuration of the algorithm within the same run can be changed dynamically.
 
 **in progress**
