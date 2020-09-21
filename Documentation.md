@@ -38,7 +38,7 @@ Methods
 
 * `dominates(Chromosome, Chromosome)`: This method checks whether one chromosome dominates the other chromosome or not. While the actual domination logic has been described in the `isDominant(Chromosome, Chromosome)` method, the `dominates(Chromosome, Chromosome)` method returns one among the three values based on whether chromosome1 is dominant over chromosome2, or is inferior to chromosome2 or whether both of them are non-dominating, by returning `com.debacharya.nsgaii.NSGA2.DOMINANT`, `com.debacharya.nsgaii.NSGA2.INFERIOR` or `com.debacharya.nsgaii.NSGA2.NON_DOMINATED` respectively.
 
-* `idDominant(Chromosome, Chromosome)`: This method checks whether chromosome1 dominates chromosome2. Requires that none of the values of the objective function values of chromosome1 is smaller than the values of the objective function values of chromosome2 and at least one of the values of the objective function of chromosome1 is greater than the corresponding value of the objective function of chromosome2. Returns boolean logic whether chromosome1 dominates chromosome2.
+* `isDominant(Chromosome, Chromosome)`: This method checks whether chromosome1 dominates chromosome2. Requires that none of the values of the objective function values of chromosome1 is smaller than the values of the objective function values of chromosome2 and at least one of the values of the objective function of chromosome1 is greater than the corresponding value of the objective function of chromosome2. Returns boolean logic whether chromosome1 dominates chromosome2.
 
 ## The Configuration class
 
