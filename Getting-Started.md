@@ -5,7 +5,7 @@ NSGA2 nsga2 = new NSGA2();
 nsga2.run()
 ```
 
-This instantly runs with all the default configuration, and the `SCH_1` and `SCH_2` objective functions. It generates two graphs, one showing the final pareto front, and the other showing all the generations compiled into one. Since, by default, it generates a lot of output, he output is written to disk with random hash appended to the file name. A successful run means that the algorithm is working correctly.
+This instantly runs with all the default configuration, and the `SCH_1` and `SCH_2` objective functions. It generates two graphs, one showing the final pareto front, and the other showing all the generations compiled into one. Since, by default, it generates a lot of output, the output is written to disk with random hash appended to the file name. A successful run means that the algorithm is working correctly.
 
 ### Changing the objective functions
 
