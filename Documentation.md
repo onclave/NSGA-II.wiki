@@ -65,3 +65,12 @@ Methods
 * [`com.debacharya.nsgaii.crossover.SimulatedBinaryCrossover`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/crossover/SimulatedBinaryCrossover.java)
 
 **in progress**
+
+## Mutation
+
+* [`com.debacharya.nsgaii.mutation.AbstractMutation`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/mutation/AbstractMutation.java)
+* [`com.debacharya.nsgaii.mutation.PolynomialMutation`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/mutation/PolynomialMutation.java)
+* [`com.debacharya.nsgaii.mutation.SinglePointMutation`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/mutation/SinglePointMutation.java)
+* [`com.debacharya.nsgaii.mutation.SwapMutation`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/mutation/SwapMutation.java)
+
+**in progress**
