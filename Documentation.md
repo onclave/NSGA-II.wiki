@@ -56,3 +56,12 @@ Methods
 * [`com.debacharya.nsgaii.datastructure.ValueAllele`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/datastructure/ValueAllele.java)
 
 **in progress**
+
+## Crossover
+
+* [`com.debacharya.nsgaii.crossover.AbstractCrossover`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/crossover/AbstractCrossover.java)
+* [`com.debacharya.nsgaii.crossover.UniformCrossover`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/crossover/UniformCrossover.java)
+* [`com.debacharya.nsgaii.crossover.OrderCrossover`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/crossover/OrderCrossover.java)
+* [`com.debacharya.nsgaii.crossover.SimulatedBinaryCrossover`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/crossover/SimulatedBinaryCrossover.java)
+
+**in progress**
