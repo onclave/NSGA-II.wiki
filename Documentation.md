@@ -79,9 +79,20 @@ Methods
 
 > The GeneticCodeProducer interface is used to create a genetic code, which in turn is used to encode a Chromosome for the algorithm to use. It has only one method, `produce`, which takes as its argument, the length of the genetic code to be produced.
 
+[`com.debacharya.nsgaii.plugin.PopulationProducer`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/plugin/PopulationProducer.java)
+
 Methods
 ---
 
 * `produce(int)`: This method is used to create a list of `AbstractAllele`s which represents the genetic code of a `Chromosome` and has a size equal to the `length` argument passed as parameter. It takes, as a parameter, the `length` argument, which is of type `int`, which represents the length of the list of `AbstractAllele`s to be created. This should be the length of the genetic code. It returns a list of `AbstractAlleles` whose size should be equal to the length argument.
+
+## The PopulationProducer interface
+
+> The PopulationProducer interface is used to produce a population of chromosomes for the algorithm to use at each generation. It has only one method, `produce()` that produces a fixed amount of chromosomes using the `GeneticCodeProvider`, each having a fixed chromosome length. It also integrates a `FitnessCalculator` which can be used to provide any extra computation required to perform during the creation of the population.
+
+Methods
+---
+
+* `produce(int, int, GeneticCodeProducer, FitnessCalculator)`: This method is used to create a list of `AbstractAllele`s which represents the genetic code of a `Chromosome` and has a size equal to the `length` argument passed as parameter. It takes, as a parameter, the `length` argument, which is of type `int`, which represents the length of the list of `AbstractAllele`s to be created. This should be the length of the genetic code. It returns a list of `AbstractAlleles` whose size should be equal to the length argument. It takes as arguments, `populationSize`, which is the size of the population, i.e., the number of chromosomes to be created, `chromosomeLength`, which is the length of each chromosome to be created, i.e., the length of the genetic code, `geneticCodeProducer` which is the `GeneticCodeProducer` object used to generate the genetic code of each chromosome and `fitnessCalculator` which is the `FitnessCalculator` object to carry out any additional computation on the chromosome. It returns a `Population` with `populationSize` number of chromosomes.
 
 **in progress**
