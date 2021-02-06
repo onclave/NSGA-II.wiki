@@ -126,7 +126,17 @@ nsga2.run();
 
 **more demo in progress**
 
+---
 
+### Working with your own datasets
+
+No matter what data you are working with, for this library to work with the dataset, it has to be represented in terms of [Alleles](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/datastructure/AbstractAllele.java), [Chromosomes](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/datastructure/Chromosome.java) and [Population](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/datastructure/Population.java) under the [datastructure package](https://github.com/onclave/NSGA-II/tree/master/src/main/java/com/debacharya/nsgaii/datastructure).
+
+First, decide on how you would like to represent your dataset for the algorithm to work with, specifically the type of chromosome encoding you would like to use. This shall help you figure out the type of Allele to use. For example, for binary encoding, use [BooleanAllele](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/datastructure/BooleanAllele.java), for permutation encoding, use [IntegerAllele](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/datastructure/IntegerAllele.java) and for value encoding, use [ValueAllele](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/datastructure/ValueAllele.java). These are the three types of encoding provided by default by the library. If you would like to use some other form of encoding, you have to implement your own Allele by extending the [AbstractAllele](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/datastructure/AbstractAllele.java) class. _If you are implementing a new type of encoding, consider providing a pull request for the same to make it a part of the library itself_.
+
+To create chromosomes that directly depend on the dataset, you may have to write your own implementation that implements the [GeneticCodeProducer](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/plugin/GeneticCodeProducer.java) interface. You may want to take a look at the library's [GeneticCodeProducerProvider](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/plugin/GeneticCodeProducerProvider.java) class to refer as examples on how to implement your own GeneticCodeProducer. Alternatively, you may even want to use any of the default implementations of GeneticCodeProducer from the GeneticCodeProducerProvider class of the library instead of implementing your own. The library supports binary encoding, value encoding and permutation encoding out of the box.
+
+Refer to the [GeneticCodeProducer Documentation](https://github.com/onclave/NSGA-II/wiki/Documentation#the-geneticcodeproducer-interface) to understand what it does and how it works.
 
 
 
