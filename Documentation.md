@@ -95,4 +95,13 @@ Methods
 
 * `produce(int, int, GeneticCodeProducer, FitnessCalculator)`: This method is used to create a list of `AbstractAllele`s which represents the genetic code of a `Chromosome` and has a size equal to the `length` argument passed as parameter. It takes, as a parameter, the `length` argument, which is of type `int`, which represents the length of the list of `AbstractAllele`s to be created. This should be the length of the genetic code. It returns a list of `AbstractAlleles` whose size should be equal to the length argument. It takes as arguments, `populationSize`, which is the size of the population, i.e., the number of chromosomes to be created, `chromosomeLength`, which is the length of each chromosome to be created, i.e., the length of the genetic code, `geneticCodeProducer` which is the `GeneticCodeProducer` object used to generate the genetic code of each chromosome and `fitnessCalculator` which is the `FitnessCalculator` object to carry out any additional computation on the chromosome. It returns a `Population` with `populationSize` number of chromosomes.
 
+## The ChildPopulationProducer interface
+
+> The ChildPopulationProducer interface is used to produce a population of chromosomes for the algorithm to use. It has only one method, `produce()` that produces a child population from a provided parent population. For every child population, a fixed amount of chromosomes is created by executing the provided `crossover` and `mutation` operators on the parent population. This interface is used to generate every child population at each generation. Note that the initial parent population is generated using the `PopulationProducer` interface.
+
+Methods
+---
+
+* `produce(Population, AbstractCrossover, AbstractMutation, int)`: This method generates a child `Population`, which is a collection of `Chromosomes` equal to provided `populationSize`, from the given `parentPopulation`. The child chromosomes are created by executing the provided `crossover` and `mutation` operators on the `parentPopulation`. A new `Population` is hence created. It takes as arguments, `parentPopulation`, which is the population from which the child population is to be generated, `crossover`, which is the crossover operator which is a concrete implementation of `AbstractCrossover`, `mutation`, which is the mutation operator which is a concrete implementation of `AbstractMutation` and `populationSize`, which is the size of the population, i.e., the number of child chromosomes to be created. It returns a new child `Population`, with `populationSize` number of chromosomes.
+
 **in progress**
