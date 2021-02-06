@@ -73,4 +73,15 @@ Methods
 * [`com.debacharya.nsgaii.mutation.SinglePointMutation`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/mutation/SinglePointMutation.java)
 * [`com.debacharya.nsgaii.mutation.SwapMutation`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/mutation/SwapMutation.java)
 
+## The GeneticCodeProducer interface
+
+[`com.debacharya.nsgaii.plugin.GeneticCodeProducer`](https://github.com/onclave/NSGA-II/blob/master/src/main/java/com/debacharya/nsgaii/plugin/GeneticCodeProducerProvider.java)
+
+> The GeneticCodeProducer interface is used to create a genetic code, which in turn is used to encode a Chromosome for the algorithm to use. It has only one method, `produce`, which takes as its argument, the length of the genetic code to be produced.
+
+Methods
+---
+
+* `produce(int)`: This method is used to create a list of `AbstractAllele`s which represents the genetic code of a `Chromosome` and has a size equal to the `length` argument passed as parameter. It takes, as a parameter, the `length` argument, which is of type `int`, which represents the length of the list of `AbstractAllele`s to be created. This should be the length of the genetic code. It returns a list of `AbstractAlleles` whose size should be equal to the length argument.
+
 **in progress**
