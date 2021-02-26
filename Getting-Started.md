@@ -153,6 +153,7 @@ The good thing about this library is that, if you only care to fit in your datas
 5) Provide this configuration object to your instance of `NSGA2()`. The `NSGA2()` constructor should setup everything accordingly.
 6) Run `NSGA2()`.
 
+You might also want to [take a look at this issue](https://github.com/onclave/NSGA-II/issues/7), and specifically [this comment](https://github.com/onclave/NSGA-II/issues/7#issuecomment-786123479) to have a quick example on how you can use your own dataset with this library.
 
 
 
